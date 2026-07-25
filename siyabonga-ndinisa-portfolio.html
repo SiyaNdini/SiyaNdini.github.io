@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siyabonga Ndinisa — Operations Analyst &amp; ICT / Business Development</title>
+<meta name="description" content="Career portfolio of Siyabonga Ndinisa — Operations Analyst moving into ICT & Business Development leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F3D5C;
+    --navy-deep:#092C43;
+    --ink:#142B3D;
+    --vellum:#EEF1EC;
+    --vellum-2:#E2E8E1;
+    --line-dark:rgba(255,255,255,0.16);
+    --line-light:rgba(15,61,92,0.16);
+    --orange:#E8720C;
+    --green:#2E6F52;
+    --white:#FBFCFA;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --disp:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--vellum);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- Grid backgrounds ---------- */
+  .bp-grid{
+    background-image:
+      linear-gradient(var(--line-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size:36px 36px;
+  }
+  .vl-grid{
+    background-image:
+      linear-gradient(var(--line-light) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-light) 1px, transparent 1px);
+    background-size:36px 36px;
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(9,44,67,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px;}
+  .brand{
+    font-family:var(--mono); color:var(--white); font-size:14px; letter-spacing:.06em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{width:7px; height:7px; background:var(--orange); border-radius:50%; display:inline-block;}
+  .navlinks{display:flex; gap:26px; font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase;}
+  .navlinks a{color:rgba(255,255,255,0.72); text-decoration:none; transition:color .15s;}
+  .navlinks a:hover{color:var(--orange);}
+  .navtoggle{display:none; background:none; border:1px solid var(--line-dark); color:var(--white); font-family:var(--mono); font-size:12px; padding:6px 10px; cursor:pointer;}
+
+  @media(max-width:760px){
+    .navlinks{
+      position:fixed; top:60px; left:0; right:0; background:var(--navy-deep);
+      flex-direction:column; gap:0; max-height:0; overflow:hidden; transition:max-height .25s ease;
+      border-bottom:1px solid var(--line-dark);
+    }
+    .navlinks.open{max-height:400px;}
+    .navlinks a{padding:14px 28px; border-top:1px solid var(--line-dark); width:100%;}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;
+    background:linear-gradient(180deg, var(--navy-deep), var(--navy) 60%);
+    color:var(--white);
+    padding:150px 0 110px;
+    overflow:hidden;
+  }
+  header.hero::before{content:''; position:absolute; inset:0; background-image:
+      linear-gradient(var(--line-dark) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-dark) 1px, transparent 1px);
+    background-size:40px 40px; opacity:.7;}
+  .crosshair{position:absolute; width:26px; height:26px; opacity:.55;}
+  .crosshair::before,.crosshair::after{content:''; position:absolute; background:var(--orange);}
+  .crosshair::before{width:100%; height:1px; top:50%; left:0;}
+  .crosshair::after{width:1px; height:100%; left:50%; top:0;}
+  .ch-tl{top:24px; left:24px;} .ch-tr{top:24px; right:24px;} .ch-bl{bottom:24px; left:24px;} .ch-br{bottom:24px; right:24px;}
+
+  .hero-inner{position:relative; z-index:2;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .rule{height:1px; width:40px; background:var(--orange);}
+  h1.title{
+    font-family:var(--disp); font-weight:700; font-size:clamp(40px,7vw,74px);
+    line-height:1.03; letter-spacing:-.01em; margin-bottom:16px;
+  }
+  .role-line{
+    font-family:var(--mono); font-size:clamp(14px,2vw,18px); color:rgba(255,255,255,.8);
+    letter-spacing:.02em; margin-bottom:34px;
+  }
+  .dim-line{display:flex; align-items:center; gap:10px; margin-bottom:34px; max-width:560px;}
+  .dim-line .cap{width:1px; height:14px; background:rgba(255,255,255,.5);}
+  .dim-line .track{flex:1; height:1px; background:rgba(255,255,255,.5); position:relative;}
+  .dim-line .fill{position:absolute; left:0; top:0; height:100%; background:var(--orange); width:0%; animation:fillbar 1.6s .4s ease forwards;}
+  @keyframes fillbar{to{width:100%;}}
+  .dim-label{font-family:var(--mono); font-size:11.5px; color:rgba(255,255,255,.65); letter-spacing:.06em; white-space:nowrap;}
+  .lede{max-width:600px; font-size:17px; color:rgba(255,255,255,.86); margin-bottom:40px;}
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.05em; text-transform:uppercase;
+    padding:13px 22px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid rgba(255,255,255,.35); color:var(--white); transition:all .18s;
+  }
+  .btn.solid{background:var(--orange); border-color:var(--orange); color:var(--navy-deep); font-weight:600;}
+  .btn.solid:hover{background:#fff; border-color:#fff;}
+  .btn:not(.solid):hover{border-color:var(--orange); color:var(--orange);}
+
+  /* ---------- Section shell ---------- */
+  section{padding:96px 0;}
+  .sec-head{margin-bottom:52px;}
+  .sec-tag{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--navy); opacity:.65; margin-bottom:10px;}
+  .sec-title{font-family:var(--disp); font-weight:700; font-size:clamp(28px,4vw,40px); letter-spacing:-.01em;}
+  .sec-title span{color:var(--orange);}
+
+  /* ---------- Timeline (process flow) ---------- */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--navy); opacity:.25;}
+  .node{position:relative; padding:0 0 46px 30px; opacity:0; transform:translateY(18px); transition:opacity .5s ease, transform .5s ease;}
+  .node.visible{opacity:1; transform:translateY(0);}
+  .node:last-child{padding-bottom:0;}
+  .node::before{
+    content:''; position:absolute; left:-25px; top:4px; width:12px; height:12px;
+    background:var(--vellum); border:2px solid var(--navy); border-radius:50%; z-index:2;
+  }
+  .node.current::before{background:var(--orange); border-color:var(--orange); box-shadow:0 0 0 4px rgba(232,114,12,.18);}
+  .node-period{font-family:var(--mono); font-size:12px; letter-spacing:.05em; color:var(--navy); opacity:.7; margin-bottom:4px;}
+  .node-title{font-family:var(--disp); font-weight:600; font-size:19px; margin-bottom:6px;}
+  .node-desc{font-size:15px; color:#37454f; max-width:640px;}
+  .node-tag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--green); border:1px solid var(--green); padding:2px 8px; margin-top:8px;}
+
+  /* ---------- Growth cards (spec sheets) ---------- */
+  .growth-grid{display:grid; grid-template-columns:1fr; gap:2px; background:var(--line-light); border:1px solid var(--line-light);}
+  .spec{background:var(--vellum); padding:34px 32px; opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .spec.visible{opacity:1; transform:translateY(0);}
+  .spec-num{font-family:var(--mono); font-size:12px; color:var(--orange); letter-spacing:.08em; margin-bottom:10px;}
+  .spec h3{font-family:var(--disp); font-size:21px; font-weight:600; margin-bottom:10px;}
+  .spec p{font-size:15px; color:#37454f; max-width:760px;}
+
+  /* ---------- Experience accordion ---------- */
+  .role-sheet{border:1px solid var(--line-light); margin-bottom:2px; background:var(--white);}
+  details{border-bottom:1px solid var(--line-light);}
+  details:last-child{border-bottom:none;}
+  summary{
+    list-style:none; cursor:pointer; padding:22px 26px; display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+  }
+  summary::-webkit-details-marker{display:none;}
+  .sum-left{display:flex; flex-direction:column; gap:4px;}
+  .sum-role{font-family:var(--disp); font-weight:600; font-size:17px;}
+  .sum-org{font-family:var(--mono); font-size:12.5px; color:var(--navy); opacity:.75;}
+  .sum-period{font-family:var(--mono); font-size:12px; color:#6b7680; white-space:nowrap;}
+  .chevron{width:18px; height:18px; position:relative; flex-shrink:0;}
+  .chevron::before,.chevron::after{content:''; position:absolute; width:9px; height:1.6px; background:var(--navy); top:50%; transition:transform .2s;}
+  .chevron::before{left:0; transform:rotate(45deg);}
+  .chevron::after{right:0; transform:rotate(-45deg);}
+  details[open] .chevron::before{transform:rotate(-45deg);}
+  details[open] .chevron::after{transform:rotate(45deg);}
+  .role-body{padding:0 26px 26px; max-width:760px;}
+  .role-body ul{padding-left:18px;}
+  .role-body li{font-size:14.5px; color:#37454f; margin-bottom:8px;}
+
+  /* ---------- Skills inventory ---------- */
+  .inv-groups{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:28px;}
+  .inv-card{background:var(--white); border:1px solid var(--line-light); padding:26px;}
+  .inv-title{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--orange); margin-bottom:16px;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:var(--mono); font-size:12px; padding:6px 10px; border:1px solid var(--line-light);
+    color:var(--ink); background:var(--vellum);
+  }
+
+  /* ---------- Certifications (stamps) ---------- */
+  .stamp-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:28px;}
+  .stamp{
+    border:2px dashed var(--navy); border-radius:50%; aspect-ratio:1; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:20px; opacity:.9;
+  }
+  .stamp .yr{font-family:var(--mono); font-size:11px; color:var(--orange); margin-bottom:8px; letter-spacing:.06em;}
+  .stamp .nm{font-family:var(--disp); font-weight:600; font-size:14.5px; line-height:1.25; margin-bottom:6px;}
+  .stamp .iss{font-family:var(--mono); font-size:10.5px; color:#5b6971;}
+
+  /* ---------- Title block footer ---------- */
+  footer{background:var(--navy-deep); color:var(--white); padding:70px 0 0;}
+  .tb-lede{font-family:var(--disp); font-weight:600; font-size:26px; max-width:520px; margin-bottom:34px;}
+  .tb-lede span{color:var(--orange);}
+  .contact-row{display:flex; flex-wrap:wrap; gap:28px; margin-bottom:50px; font-family:var(--mono); font-size:13.5px;}
+  .contact-row a{text-decoration:none; color:rgba(255,255,255,.85); border-bottom:1px solid transparent; transition:border-color .15s, color .15s;}
+  .contact-row a:hover{color:var(--orange); border-color:var(--orange);}
+  .titleblock{
+    border-top:1px solid var(--line-dark);
+    display:grid; grid-template-columns:repeat(6,1fr);
+  }
+  .tb-cell{border-right:1px solid var(--line-dark); border-bottom:1px solid var(--line-dark); padding:14px 16px;}
+  .tb-cell:last-child{border-right:none;}
+  .tb-k{font-family:var(--mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:5px;}
+  .tb-v{font-family:var(--mono); font-size:12.5px; color:rgba(255,255,255,.9);}
+  .foot-bottom{text-align:center; font-family:var(--mono); font-size:11px; color:rgba(255,255,255,.4); padding:20px 0;}
+
+  @media(max-width:700px){
+    .titleblock{grid-template-columns:repeat(2,1fr);}
+    .tb-cell:nth-child(2n){border-right:none;}
+  }
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>SN — OPS/01</div>
+    <button class="navtoggle" id="navToggle" aria-label="Toggle menu">MENU</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#timeline">Timeline</a>
+      <a href="#growth">Growth</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="crosshair ch-tl"></span>
+  <span class="crosshair ch-tr"></span>
+  <span class="crosshair ch-bl"></span>
+  <span class="crosshair ch-br"></span>
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="rule"></span>Career Portfolio — Rev. 2026</div>
+    <h1 class="title">Siyabonga<br>Ndinisa</h1>
+    <div class="role-line">Operations Analyst → ICT &amp; Business Development</div>
+    <div class="dim-line">
+      <span class="cap"></span>
+      <span class="track"><span class="fill"></span></span>
+      <span class="cap"></span>
+      <span class="dim-label">2020 — 2026 · 6 YEARS IN OPERATIONS</span>
+    </div>
+    <p class="lede">I build and tighten the systems that keep operations, quality, and technology running together — from shop-floor process mapping and ISO-standard inspection to managing digital infrastructure and business growth.</p>
+    <div class="cta-row">
+      <a class="btn solid" href="mailto:siyabonga123ndinisa@gmail.com">Email me</a>
+      <a class="btn" href="tel:+27788609541">+27 78 860 9541</a>
+      <a class="btn" href="https://www.linkedin.com/in/siyabonga-ndinisa" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</header>
+
+<section id="timeline" class="vl-grid">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Process Flow — 01</div>
+      <h2 class="sec-title">Career <span>Timeline</span></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="node">
+        <div class="node-period">FEB 2018 — MAR 2021</div>
+        <div class="node-title">Diploma: Operations Management</div>
+        <div class="node-desc">University of Johannesburg — operations management, statistics &amp; quality assurance.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">FEB 2020</div>
+        <div class="node-title">3D Printer Lab Assistant, MakerSpace — UJ</div>
+        <div class="node-desc">First hands-on exposure to CAD and prototyping tools, supporting student design projects.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">MAR 2020 — JUN 2022</div>
+        <div class="node-title">Junior Operations Analyst, MFANDI Group</div>
+        <div class="node-desc">Built the foundations: QMS standards, process evaluation, data analysis and reporting.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">JAN — NOV 2021</div>
+        <div class="node-title">Archive &amp; Special Collections, UJ</div>
+        <div class="node-desc">Digitised archival records and applied compliance standards for retention and access.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">FEB 2021 — MAY 2022</div>
+        <div class="node-title">Advanced Diploma (BTech): Operations Management</div>
+        <div class="node-desc">University of Johannesburg — quality planning, project management, financial planning &amp; control.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">JUL 2022 — FEB 2024</div>
+        <div class="node-title">Sales Support Representative, The Conducive Group</div>
+        <div class="node-desc">Added a commercial layer: B2B lead generation, negotiation, and client proposal work.</div>
+      </div>
+
+      <div class="node">
+        <div class="node-period">MAR 2024 — FEB 2025</div>
+        <div class="node-title">Operations Analyst, Macsteel Service Centers SA</div>
+        <div class="node-desc">Rotated across Quality, Maintenance, Warehouse and Production — ISO 9001:2015, SAP, and supply-chain coordination at scale.</div>
+      </div>
+
+      <div class="node current">
+        <div class="node-period">JUN 2025 — PRESENT</div>
+        <div class="node-title">ICT &amp; Business Development Manager</div>
+        <div class="node-desc">John Orr Engineering School of Specialisation — owns digital infrastructure while driving growth strategy and stakeholder relationships.</div>
+        <span class="node-tag">Current role</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Narrative — 02</div>
+      <h2 class="sec-title">How the <span>growth</span> happened</h2>
+    </div>
+    <div class="growth-grid">
+
+      <div class="spec">
+        <div class="spec-num">STAGE 01 / 05</div>
+        <h3>Building the foundation</h3>
+        <p>Studies in Operations Management at UJ ran alongside my first analyst role at MFANDI Group, where I learned to resolve process issues through data, build QMS standards, and report on what I found. Short placements in UJ's archive and MakerSpace lab added records discipline and my first CAD tools.</p>
+      </div>
+
+      <div class="spec">
+        <div class="spec-num">STAGE 02 / 05</div>
+        <h3>Commercial exposure</h3>
+        <p>Moving into Sales Support at The Conducive Group put me on the revenue side of a business for the first time — negotiating with clients, building proposals, and closing deals. It's a perspective I still draw on in business development work today.</p>
+      </div>
+
+      <div class="spec">
+        <div class="spec-num">STAGE 03 / 05</div>
+        <h3>Operational depth at scale</h3>
+        <p>At Macsteel Service Centers SA I rotated through Quality, Maintenance, Warehouse and Production — working to ISO 9001:2015 and SABS/SANS standards, running SAP across FICO, MM, SD, HCM and PP, and owning data quality for production reporting across the steel supply chain.</p>
+      </div>
+
+      <div class="spec">
+        <div class="spec-num">STAGE 04 / 05</div>
+        <h3>Operations meets technology</h3>
+        <p>My current role at John Orr Engineering School brings both tracks together: I manage end-to-end digital infrastructure — hardware, LMS platforms, networking — while identifying markets, negotiating agreements, and building the relationships that support institutional growth.</p>
+      </div>
+
+      <div class="spec">
+        <div class="spec-num">STAGE 05 / 05</div>
+        <h3>Deliberate upskilling</h3>
+        <p>Since 2021 I've added structured coursework in AI &amp; the 4th Industrial Revolution, Microsoft AI Fluency, Cybersecurity fundamentals, and Full Stack Development — chosen to bridge my operations background with technology and strategy, on purpose.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="vl-grid">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Register — 03</div>
+      <h2 class="sec-title">Experience <span>in detail</span></h2>
+    </div>
+
+    <div class="role-sheet reveal">
+
+      <details open>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">ICT &amp; Business Development Manager</div>
+            <div class="sum-org">John Orr Engineering School of Specialisation · Auckland Park, Johannesburg</div>
+          </div>
+          <div class="sum-period">JUN 2025 — PRESENT</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>End-to-end management of hardware, LMS/productivity software, and networking (LAN/Wi-Fi, firewalls, switches).</li>
+            <li>Real-time troubleshooting across devices and platforms; Tier 1/2 support and training on Google Workspace and Microsoft 365.</li>
+            <li>System maintenance, data backup, recovery, and data-protection compliance.</li>
+            <li>Partners with executives on growth strategy focused on financial performance and customer satisfaction.</li>
+            <li>Identifies new markets and opportunities through research and industry-trend analysis.</li>
+            <li>Leads contract negotiations and builds relationships with clients, partners and vendors.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">Operations Analyst</div>
+            <div class="sum-org">Macsteel Service Centers SA · Boksburg, Johannesburg</div>
+          </div>
+          <div class="sum-period">MAR 2024 — FEB 2025</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>Coordinated project scheduling, resource allocation and stakeholder communication across teams.</li>
+            <li>Quality: inspections/testing to ISO 9001:2015 and SABS/SANS structural standards; inspection reports and control-chart data sheets.</li>
+            <li>Maintenance: partnered with the Maintenance Planner Engineer to schedule machinery and facility upkeep.</li>
+            <li>Warehouse: managed inventory and stock movement in SAP (FICO, MM, SD, HCM, PP), reducing discrepancies.</li>
+            <li>Production: owned data quality for Monthly and Work Progress Reports.</li>
+            <li>Contributed to cross-functional process improvements that reduced errors.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">Sales Support Representative</div>
+            <div class="sum-org">The Conducive Group · Honeydew, Johannesburg</div>
+          </div>
+          <div class="sum-period">JUL 2022 — FEB 2024</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>Generated new B2B leads through daily outbound calling and data analysis.</li>
+            <li>Built and delivered tailored business proposals and pitches.</li>
+            <li>Negotiated terms and improved deal-closing rates while maintaining client documentation.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">Junior Operations Analyst</div>
+            <div class="sum-org">MFANDI Group · Bloemfontein, Free State</div>
+          </div>
+          <div class="sum-period">MAR 2020 — JUN 2022</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>Resolved organisational and customer-information issues through data analysis and process evaluation.</li>
+            <li>Developed and enforced Quality Management System (QMS) standards.</li>
+            <li>Prepared service quotations and supporting documentation.</li>
+            <li>Maintained system integrity and data security; produced analytical reports for decision-making.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">Archive &amp; Special Collections</div>
+            <div class="sum-org">University of Johannesburg · Johannesburg, Gauteng</div>
+          </div>
+          <div class="sum-period">JAN 2021 — NOV 2021</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>Digitised archival and oral-history projects; appraised records for retention or disposal.</li>
+            <li>Ensured legal and privacy compliance while preserving institutional records.</li>
+            <li>Catalogued materials to archival description standards and supported researcher access.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-role">3D Printer Lab Assistant (MakerSpace)</div>
+            <div class="sum-org">University of Johannesburg · Johannesburg, Gauteng</div>
+          </div>
+          <div class="sum-period">FEB 2020</div>
+          <span class="chevron"></span>
+        </summary>
+        <div class="role-body">
+          <ul>
+            <li>Used TinkerCAD and AutoCAD to design and print 3D projects and produce technical diagrams.</li>
+            <li>Supported student and community engagement in hands-on prototyping.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Inventory — 04</div>
+      <h2 class="sec-title">Systems &amp; <span>tools</span></h2>
+    </div>
+    <div class="inv-groups">
+      <div class="inv-card reveal">
+        <div class="inv-title">Operations &amp; Quality</div>
+        <div class="chip-row">
+          <span class="chip">SAP</span><span class="chip">Microsoft Project</span><span class="chip">ClickUp</span>
+          <span class="chip">Visio.ai</span><span class="chip">Drawio</span><span class="chip">QMS Design</span>
+          <span class="chip">SOP Development</span><span class="chip">Process Mapping</span><span class="chip">Risk Assessment</span>
+        </div>
+      </div>
+      <div class="inv-card reveal">
+        <div class="inv-title">Technology &amp; Development</div>
+        <div class="chip-row">
+          <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">HTML/CSS</span>
+          <span class="chip">JavaScript</span><span class="chip">Visual Studio</span><span class="chip">AutoCAD</span>
+          <span class="chip">LAN/Wi-Fi</span><span class="chip">Firewalls</span><span class="chip">LMS Platforms</span>
+        </div>
+      </div>
+      <div class="inv-card reveal">
+        <div class="inv-title">Business &amp; Communication</div>
+        <div class="chip-row">
+          <span class="chip">Stakeholder Mgmt</span><span class="chip">Negotiation</span><span class="chip">Budgeting</span>
+          <span class="chip">Financial Analysis</span><span class="chip">Teams</span><span class="chip">Google Meet</span><span class="chip">Zoom</span>
+        </div>
+      </div>
+      <div class="inv-card reveal">
+        <div class="inv-title">Core Strengths</div>
+        <div class="chip-row">
+          <span class="chip">Attention to Detail</span><span class="chip">Time Management</span>
+          <span class="chip">Multi-tasking</span><span class="chip">Analytical Thinking</span><span class="chip">Written &amp; Verbal Comms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="vl-grid">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Seals — 05</div>
+      <h2 class="sec-title">Certifications</h2>
+    </div>
+    <div class="stamp-row">
+      <div class="stamp reveal">
+        <div class="yr">2026</div>
+        <div class="nm">Cybersecurity</div>
+        <div class="iss">Cisco Networking Academy</div>
+      </div>
+      <div class="stamp reveal">
+        <div class="yr">2025</div>
+        <div class="nm">Full Stack Development</div>
+        <div class="iss">IT Varsity FNB</div>
+      </div>
+      <div class="stamp reveal">
+        <div class="yr">2025</div>
+        <div class="nm">Microsoft AI Fluency</div>
+        <div class="iss">NetCampus Microsoft</div>
+      </div>
+      <div class="stamp reveal">
+        <div class="yr">2024–25</div>
+        <div class="nm">Generic Management</div>
+        <div class="iss">Macsteel Service Center SA</div>
+      </div>
+      <div class="stamp reveal">
+        <div class="yr">2021</div>
+        <div class="nm">AI &amp; the 4IR</div>
+        <div class="iss">University of Johannesburg</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="tb-lede reveal">Open to operations, ICT and business-development roles where <span>process discipline</span> meets <span>systems ownership</span>.</div>
+    <div class="contact-row reveal">
+      <a href="mailto:siyabonga123ndinisa@gmail.com">siyabonga123ndinisa@gmail.com</a>
+      <a href="tel:+27788609541">+27 78 860 9541</a>
+      <a href="https://www.linkedin.com/in/siyabonga-ndinisa" target="_blank" rel="noopener">linkedin.com/in/siyabonga-ndinisa</a>
+    </div>
+  </div>
+  <div class="titleblock">
+    <div class="tb-cell"><div class="tb-k">Drawn by</div><div class="tb-v">S. Ndinisa</div></div>
+    <div class="tb-cell"><div class="tb-k">Title</div><div class="tb-v">Career Portfolio</div></div>
+    <div class="tb-cell"><div class="tb-k">Sheet</div><div class="tb-v">1 of 1</div></div>
+    <div class="tb-cell"><div class="tb-k">Scale</div><div class="tb-v">N.T.S.</div></div>
+    <div class="tb-cell"><div class="tb-k">Rev</div><div class="tb-v">A — 2026</div></div>
+    <div class="tb-cell"><div class="tb-k">Status</div><div class="tb-v">Open to work</div></div>
+  </div>
+  <div class="foot-bottom">© 2026 Siyabonga Ndinisa — Built as a working document, not a template.</div>
+</footer>
+
+<script>
+  // mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal, .node, .spec').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
